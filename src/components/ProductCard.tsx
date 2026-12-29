@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Eye, Heart, ShoppingBag, Wind } from 'lucide-react';
+import { Clock, Heart, ShoppingBag, Wind } from 'lucide-react';
 import { formatPriceQAR, type PerfumeProduct } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
 import './ProductCard.css';
@@ -30,8 +30,34 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
       data-product-slug={product.slug}
       style={{ animationDelay: `${index * 60}ms` }}
     >
-      {/* Visual Stage */}
+      {/* Editorial Top Meta Line (No Boxed Badges Over Photo) */}
+      <div className="product-editorial-top">
+        <span className="product-edition-num">
+          {product.editionNumber} · {product.familyAr}
+        </span>
+
+        <button
+          type="button"
+          className={`product-wishlist-btn ${wishlisted ? 'is-active' : ''}`}
+          aria-label={
+            wishlisted
+              ? `إزالة ${product.nameAr} من المفضلة`
+              : `إضافة ${product.nameAr} إلى المفضلة`
+          }
+          aria-pressed={wishlisted}
+          onClick={() => toggleWishlist(product.id, product.nameAr)}
+        >
+          <Heart
+            size={17}
+            strokeWidth={1.5}
+            fill={wishlisted ? 'currentColor' : 'none'}
+          />
+        </button>
+      </div>
+
+      {/* Borderless Melted Studio Bottle Stage with Soft Ambient Glow */}
       <div className="product-card-media">
+        <div className="product-ambient-glow" aria-hidden="true" />
         <Link
           to={`/product/${product.slug}`}
           className="product-card-image-link"
@@ -49,31 +75,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
             />
           </picture>
         </Link>
-
-        <span className="product-edition-tag">{product.editionNumber}</span>
-
-        <button
-          type="button"
-          className={`product-wishlist-btn ${wishlisted ? 'is-active' : ''}`}
-          aria-label={
-            wishlisted
-              ? `إزالة ${product.nameAr} من المفضلة`
-              : `إضافة ${product.nameAr} إلى المفضلة`
-          }
-          aria-pressed={wishlisted}
-          onClick={() => toggleWishlist(product.id, product.nameAr)}
-        >
-          <Heart
-            size={18}
-            strokeWidth={1.7}
-            fill={wishlisted ? 'currentColor' : 'none'}
-          />
-        </button>
-
-        <span className="product-family-overlay">{product.familyAr}</span>
       </div>
 
-      {/* Editorial Body */}
+      {/* Open Editorial Body */}
       <div className="product-card-body">
         <div className="product-card-heading">
           <div>
@@ -90,23 +94,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
 
         <p className="product-short-desc">{product.shortDescription}</p>
 
-        {/* Signature Notes */}
-        <div className="product-notes-row" aria-label="أبرز النوتات العطرية">
-          {keyNotes.map((note) => (
-            <span key={note} className="product-note-chip">
-              {note}
-            </span>
-          ))}
-        </div>
+        {/* Minimal Notes Line */}
+        <p className="product-notes-line" aria-label="أبرز النوتات العطرية">
+          {keyNotes.join('  ·  ')}
+        </p>
 
-        {/* Performance Specs: Longevity & Projection */}
+        {/* Hairline Performance Specs */}
         <div className="product-specs-grid">
           <div className="product-spec-item">
-            <Clock size={14} strokeWidth={1.6} aria-hidden="true" />
+            <Clock size={13} strokeWidth={1.5} aria-hidden="true" />
             <span>{product.longevityLabel}</span>
           </div>
           <div className="product-spec-item">
-            <Wind size={14} strokeWidth={1.6} aria-hidden="true" />
+            <Wind size={13} strokeWidth={1.5} aria-hidden="true" />
             <span>{product.projectionLabel}</span>
             <span className="projection-bars" aria-hidden="true">
               {[1, 2, 3, 4, 5].map((bar) => (
@@ -119,7 +119,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
           </div>
         </div>
 
-        {/* Size Switcher (50ml / 100ml) */}
+        {/* Hairline Size Switcher (50ml / 100ml) */}
         <div className="product-size-row" role="group" aria-label={`اختيار حجم ${product.nameAr}`}>
           {product.sizes.map((size) => {
             const isSelected = size.ml === activeSize.ml;
@@ -138,14 +138,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
           })}
         </div>
 
-        {/* Card Actions */}
+        {/* Architectural Actions */}
         <div className="product-card-actions">
           <button
             type="button"
             className="btn btn-primary product-add-btn"
             onClick={() => addToCart(product.id, activeSize.ml, product.nameAr)}
           >
-            <ShoppingBag size={16} strokeWidth={1.7} />
+            <ShoppingBag size={15} strokeWidth={1.6} />
             <span>أضف للسلة</span>
           </button>
 
@@ -154,7 +154,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
             className="btn btn-ghost product-details-btn"
             aria-label={`تفاصيل عطر ${product.nameAr}`}
           >
-            <Eye size={16} strokeWidth={1.7} />
             <span>التفاصيل</span>
           </Link>
         </div>

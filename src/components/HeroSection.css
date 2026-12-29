@@ -4,42 +4,112 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: calc(var(--nav-height) + 2.5rem) 4.5rem;
+  padding-block: calc(var(--nav-height) + 3rem) 4.5rem;
+  background-color: var(--color-navy);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 75% 65% at 24% 52%, rgba(15, 42, 38, 0.65), transparent 68%),
-    radial-gradient(ellipse 52% 45% at 80% 35%, rgba(200, 155, 110, 0.1), transparent 65%),
-    linear-gradient(180deg, #070d14 0%, var(--color-navy) 62%, #081018 100%);
+  isolation: isolate;
 }
 
-.athar-hero-backdrop {
+/* Layer 1: Giant Subtle Depth Watermark */
+.athar-hero-watermark-layer {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   z-index: 1;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
   overflow: hidden;
+}
+
+.athar-hero-watermark-ar {
+  font-family: var(--font-display);
+  font-size: clamp(11rem, 30vw, 31rem);
+  font-weight: 700;
+  line-height: 0.85;
+  color: rgba(200, 155, 110, 0.055);
+  transform: translateY(-6%);
+}
+
+.athar-hero-watermark-en {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 12vw, 13rem);
+  font-weight: 400;
+  letter-spacing: 0.45em;
+  color: rgba(242, 239, 233, 0.032);
+  padding-inline-start: 0.45em;
+}
+
+/* Layer 2: Full-Bleed Borderless Bottle Photography Melted Into #0A111A */
+.athar-hero-media-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.athar-hero-media-motion {
+  position: absolute;
+  inset: -3%;
+  transition: transform 0.35s ease-out;
+  will-change: transform;
+  /* Soft edge feathering so photo dissolves completely into Midnight Navy */
+  -webkit-mask-image: radial-gradient(
+    ellipse 86% 84% at 32% 52%,
+    #000 46%,
+    rgba(0, 0, 0, 0.72) 72%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 86% 84% at 32% 52%,
+    #000 46%,
+    rgba(0, 0, 0, 0.72) 72%,
+    transparent 100%
+  );
+}
+
+.athar-hero-fullbleed-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 22% 48%;
+  opacity: 0.94;
+}
+
+/* Directional Atmospheric Veils blending photography and text seamlessly */
+.athar-hero-veil-horizontal {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(10, 17, 26, 0.92) 0%,
+    rgba(10, 17, 26, 0.72) 34%,
+    rgba(10, 17, 26, 0.22) 56%,
+    rgba(10, 17, 26, 0.08) 76%,
+    rgba(10, 17, 26, 0.58) 100%
+  );
+}
+
+.athar-hero-veil-vertical {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 17, 26, 0.74) 0%,
+    rgba(10, 17, 26, 0.06) 24%,
+    rgba(10, 17, 26, 0.06) 72%,
+    var(--color-navy) 100%
+  );
 }
 
 .athar-hero-dynamic-light {
   position: absolute;
   inset: 0;
   transition: background 0.35s ease-out;
-}
-
-/* Oversized editorial typography layered behind the subject */
-.athar-hero-watermark {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  transform: translate(-50%, -52%);
-  font-family: var(--font-display);
-  font-size: clamp(7rem, 21vw, 22rem);
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: rgba(200, 155, 110, 0.045);
-  white-space: nowrap;
-  user-select: none;
-  line-height: 1;
+  mix-blend-mode: screen;
 }
 
 .athar-hero-particles {
@@ -50,51 +120,50 @@
 .athar-bronze-particle {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(223, 188, 150, 0.95) 0%, rgba(200, 155, 110, 0) 72%);
-  opacity: 0.45;
+  background: radial-gradient(circle, rgba(226, 194, 157, 0.92) 0%, rgba(200, 155, 110, 0) 72%);
+  opacity: 0.42;
   animation: bronzeFloat linear infinite;
 }
 
 @keyframes bronzeFloat {
   0% {
-    transform: translate3d(0, 16px, 0) scale(0.85);
+    transform: translate3d(0, 18px, 0) scale(0.85);
     opacity: 0;
   }
   20% {
-    opacity: 0.55;
+    opacity: 0.5;
   }
   80% {
-    opacity: 0.42;
+    opacity: 0.38;
   }
   100% {
-    transform: translate3d(18px, -78px, 0) scale(1.15);
+    transform: translate3d(16px, -84px, 0) scale(1.1);
     opacity: 0;
   }
 }
 
-.athar-hero-grid {
+/* Layer 3: Editorial Text Overlay — Generous Whitespace & Dramatic Scale */
+.athar-hero-editorial-layer {
   position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  z-index: 4;
+  display: flex;
   align-items: center;
-  gap: clamp(2rem, 4.5vw, 4.5rem);
+  justify-content: flex-start;
+  min-height: calc(100svh - var(--nav-height) - 8rem);
 }
 
-.athar-hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 560px;
+.athar-hero-copy {
+  max-width: 650px;
+  padding-block: 2rem;
 }
 
 .athar-hero-eyebrow {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   color: var(--color-bronze);
-  margin-block-end: 1.35rem;
-  padding-inline-start: 2.6rem;
+  margin-block-end: 1.75rem;
+  padding-inline-start: 3rem;
   position: relative;
 }
 
@@ -103,127 +172,89 @@
   position: absolute;
   inset-inline-start: 0;
   inset-block-start: 50%;
-  width: 30px;
+  width: 34px;
   height: 1px;
   background: var(--color-bronze);
 }
 
 .athar-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 5.4vw, 4.9rem);
+  font-size: clamp(3.35rem, 6.8vw, 6.25rem);
   font-weight: 700;
-  line-height: 1.16;
+  line-height: 1.14;
   color: var(--color-pearl);
-  margin-block-end: 1.45rem;
-  text-shadow: 0 12px 38px rgba(0, 0, 0, 0.45);
+  margin-block-end: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12em;
+  text-shadow: 0 18px 48px rgba(4, 8, 13, 0.55);
+}
+
+.athar-hero-brand-word {
+  font-size: 1.14em;
+  letter-spacing: 0.02em;
+}
+
+.athar-hero-title-rest {
+  font-size: 0.76em;
+  font-weight: 400;
+  color: var(--color-pearl);
 }
 
 .athar-hero-subtitle {
-  font-size: clamp(1.04rem, 1.45vw, 1.24rem);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
   color: var(--color-ivory);
-  opacity: 0.88;
-  line-height: 1.9;
+  opacity: 0.8;
+  line-height: 2;
   font-weight: 300;
-  margin-block-end: 2.4rem;
-  max-width: 470px;
+  margin-block-end: 2.75rem;
+  max-width: 460px;
 }
 
 .athar-hero-ctas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
-/* Interactive Photorealistic Bottle Stage */
-.athar-hero-visual-col {
-  position: relative;
-  width: 100%;
-}
-
-.athar-hero-bottle-frame {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid rgba(200, 155, 110, 0.24);
-  box-shadow:
-    0 34px 80px rgba(2, 5, 10, 0.72),
-    0 0 0 1px rgba(232, 227, 218, 0.05) inset;
-  background: #070d14;
-  transition: transform 0.26s ease-out;
-  will-change: transform;
-}
-
-.athar-hero-bottle-img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: 28% center;
-  transform: scale(1.02);
-  transition: transform 0.9s var(--ease-luxury);
-}
-
-.athar-hero-bottle-frame:hover .athar-hero-bottle-img {
-  transform: scale(1.05);
-}
-
-.athar-hero-glass-sheen {
+/* Editorial Footer Strip inside Hero */
+.athar-hero-footer-bar {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-.athar-hero-caption {
-  position: absolute;
-  inset-block-end: 1.15rem;
-  inset-inline-end: 1.25rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.55rem 1rem;
-  background: rgba(10, 17, 26, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(200, 155, 110, 0.26);
-  border-radius: var(--radius-sm);
-  font-size: 0.8rem;
-  color: var(--color-pearl);
-}
-
-.athar-hero-caption-edition {
-  color: var(--color-bronze);
-  font-weight: 600;
-}
-
-.athar-hero-caption-name {
-  color: var(--color-ivory);
-  letter-spacing: 0.04em;
-}
-
-/* Scroll Cue */
-.athar-hero-scroll-cue {
-  position: absolute;
-  inset-block-end: 1.5rem;
-  inset-inline-start: 50%;
-  transform: translateX(50%);
+  inset-block-end: 1.85rem;
+  inset-inline: 0;
   z-index: 4;
-  display: inline-flex;
-  flex-direction: column;
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid rgba(200, 155, 110, 0.14);
+}
+
+.athar-hero-edition-note {
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
   color: var(--color-muted);
+}
+
+.athar-hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-bronze-light);
   font-size: 0.78rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   transition: color var(--duration-fast) ease;
 }
 
 .athar-hero-scroll-cue:hover {
-  color: var(--color-bronze-light);
+  color: var(--color-pearl);
 }
 
 .athar-hero-scroll-cue svg {
-  animation: gentleBounce 2.6s ease-in-out infinite;
+  animation: gentleBounce 2.8s ease-in-out infinite;
 }
 
 @keyframes gentleBounce {
@@ -232,26 +263,53 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(5px);
+    transform: translateY(4px);
   }
 }
 
+/* Tablet & Mobile Full-Bleed Adaptation */
 @media (max-width: 1024px) {
-  .athar-hero {
-    min-height: auto;
-    padding-block: calc(var(--nav-height) + 2rem) 5rem;
+  .athar-hero-media-motion {
+    -webkit-mask-image: radial-gradient(
+      ellipse 95% 75% at 50% 42%,
+      #000 38%,
+      rgba(0, 0, 0, 0.65) 70%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 95% 75% at 50% 42%,
+      #000 38%,
+      rgba(0, 0, 0, 0.65) 70%,
+      transparent 100%
+    );
   }
 
-  .athar-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+  .athar-hero-fullbleed-img {
+    object-position: 32% 40%;
   }
 
-  .athar-hero-content {
-    align-items: center;
+  .athar-hero-veil-horizontal {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 17, 26, 0.66) 0%,
+      rgba(10, 17, 26, 0.25) 38%,
+      rgba(10, 17, 26, 0.86) 72%,
+      var(--color-navy) 100%
+    );
+  }
+
+  .athar-hero-editorial-layer {
+    align-items: flex-end;
+    justify-content: center;
+    padding-block-start: 42svh;
+  }
+
+  .athar-hero-copy {
     text-align: center;
-    max-width: 640px;
-    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 1rem 3.5rem;
   }
 
   .athar-hero-eyebrow {
@@ -268,18 +326,74 @@
 }
 
 @media (max-width: 768px) {
-  .athar-hero-bottle-img {
-    aspect-ratio: 4 / 4.6;
-    object-position: center;
+  .athar-hero {
+    min-height: 100svh;
+    padding-block: calc(var(--nav-height) + 0.5rem) 2rem;
+    justify-content: flex-end;
   }
 
-  .athar-hero-caption {
-    inset-inline-end: 0.85rem;
-    inset-block-end: 0.85rem;
-    font-size: 0.74rem;
+  .athar-hero-media-stage {
+    inset: 0 0 auto 0;
+    height: 62svh;
   }
 
-  .athar-hero-scroll-cue {
+  .athar-hero-media-motion {
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      #000 18%,
+      #000 66%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      #000 18%,
+      #000 66%,
+      transparent 100%
+    );
+  }
+
+  .athar-hero-fullbleed-img {
+    object-position: center 24%;
+  }
+
+  .athar-hero-editorial-layer {
+    padding-block-start: 40svh;
+    min-height: auto;
+  }
+
+  .athar-hero-copy {
+    padding-block: 0.5rem 1.25rem;
+  }
+
+  .athar-hero-eyebrow {
+    margin-block-end: 0.9rem;
+    font-size: 0.72rem;
+  }
+
+  .athar-hero-title {
+    font-size: clamp(2.65rem, 11vw, 3.4rem);
+    margin-block-end: 0.9rem;
+  }
+
+  .athar-hero-subtitle {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    margin-block-end: 1.5rem;
+  }
+
+  .athar-hero-ctas {
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .athar-hero-ctas .btn {
+    padding: 0.82rem 1.55rem;
+    font-size: 0.86rem;
+  }
+
+  .athar-hero-footer-bar {
     display: none;
   }
 }
@@ -290,9 +404,8 @@
     animation: none;
   }
 
-  .athar-hero-bottle-frame,
-  .athar-hero-bottle-img {
+  .athar-hero-media-motion {
     transition: none;
-    transform: none !important;
+    transform: scale(1.02) !important;
   }
 }

@@ -122,27 +122,25 @@
 
 .athar-nav-icon-btn {
   position: relative;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sharp);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--color-pearl);
-  background: rgba(232, 227, 218, 0.04);
-  border: 1px solid rgba(200, 155, 110, 0.18);
+  background: transparent;
+  border: 1px solid rgba(200, 155, 110, 0.22);
   transition:
     background-color var(--duration-fast) ease,
     border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease,
-    transform var(--duration-fast) var(--ease-luxury);
+    color var(--duration-fast) ease;
 }
 
 .athar-nav-icon-btn:hover {
-  background: rgba(200, 155, 110, 0.12);
+  background: rgba(200, 155, 110, 0.1);
   border-color: var(--color-bronze);
   color: var(--color-bronze-light);
-  transform: translateY(-1px);
 }
 
 .athar-icon-badge {
