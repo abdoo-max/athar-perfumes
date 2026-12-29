@@ -1,0 +1,35 @@
+import React, { useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { StoreProvider } from './context/StoreContext';
+import { Navbar } from './components/Navbar';
+import { Toast } from './components/Toast';
+import { HomePage } from './pages/HomePage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+
+export const App: React.FC = () => {
+  const [wishlistFilterTrigger, setWishlistFilterTrigger] = useState(0);
+
+  return (
+    <StoreProvider>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <Navbar
+          onOpenWishlistFilter={() => setWishlistFilterTrigger((n) => n + 1)}
+        />
+        <Routes>
+          <Route
+            path="/"
+            element={<HomePage wishlistFilterTrigger={wishlistFilterTrigger} />}
+          />
+          <Route path="/product/:slug" element={<ProductDetailPage />} />
+          <Route
+            path="*"
+            element={<HomePage wishlistFilterTrigger={wishlistFilterTrigger} />}
+          />
+        </Routes>
+        <Toast />
+      </BrowserRouter>
+    </StoreProvider>
+  );
+};
+
+export default App;

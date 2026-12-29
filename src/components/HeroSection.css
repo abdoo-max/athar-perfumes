@@ -1,0 +1,298 @@
+.athar-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: calc(var(--nav-height) + 2.5rem) 4.5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 75% 65% at 24% 52%, rgba(15, 42, 38, 0.65), transparent 68%),
+    radial-gradient(ellipse 52% 45% at 80% 35%, rgba(200, 155, 110, 0.1), transparent 65%),
+    linear-gradient(180deg, #070d14 0%, var(--color-navy) 62%, #081018 100%);
+}
+
+.athar-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.athar-hero-dynamic-light {
+  position: absolute;
+  inset: 0;
+  transition: background 0.35s ease-out;
+}
+
+/* Oversized editorial typography layered behind the subject */
+.athar-hero-watermark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -52%);
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 21vw, 22rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(200, 155, 110, 0.045);
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1;
+}
+
+.athar-hero-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.athar-bronze-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 188, 150, 0.95) 0%, rgba(200, 155, 110, 0) 72%);
+  opacity: 0.45;
+  animation: bronzeFloat linear infinite;
+}
+
+@keyframes bronzeFloat {
+  0% {
+    transform: translate3d(0, 16px, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(18px, -78px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.athar-hero-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+.athar-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;
+}
+
+.athar-hero-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--color-bronze);
+  margin-block-end: 1.35rem;
+  padding-inline-start: 2.6rem;
+  position: relative;
+}
+
+.athar-hero-eyebrow::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  width: 30px;
+  height: 1px;
+  background: var(--color-bronze);
+}
+
+.athar-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 5.4vw, 4.9rem);
+  font-weight: 700;
+  line-height: 1.16;
+  color: var(--color-pearl);
+  margin-block-end: 1.45rem;
+  text-shadow: 0 12px 38px rgba(0, 0, 0, 0.45);
+}
+
+.athar-hero-subtitle {
+  font-size: clamp(1.04rem, 1.45vw, 1.24rem);
+  color: var(--color-ivory);
+  opacity: 0.88;
+  line-height: 1.9;
+  font-weight: 300;
+  margin-block-end: 2.4rem;
+  max-width: 470px;
+}
+
+.athar-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Interactive Photorealistic Bottle Stage */
+.athar-hero-visual-col {
+  position: relative;
+  width: 100%;
+}
+
+.athar-hero-bottle-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(200, 155, 110, 0.24);
+  box-shadow:
+    0 34px 80px rgba(2, 5, 10, 0.72),
+    0 0 0 1px rgba(232, 227, 218, 0.05) inset;
+  background: #070d14;
+  transition: transform 0.26s ease-out;
+  will-change: transform;
+}
+
+.athar-hero-bottle-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 28% center;
+  transform: scale(1.02);
+  transition: transform 0.9s var(--ease-luxury);
+}
+
+.athar-hero-bottle-frame:hover .athar-hero-bottle-img {
+  transform: scale(1.05);
+}
+
+.athar-hero-glass-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.athar-hero-caption {
+  position: absolute;
+  inset-block-end: 1.15rem;
+  inset-inline-end: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+  background: rgba(10, 17, 26, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(200, 155, 110, 0.26);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--color-pearl);
+}
+
+.athar-hero-caption-edition {
+  color: var(--color-bronze);
+  font-weight: 600;
+}
+
+.athar-hero-caption-name {
+  color: var(--color-ivory);
+  letter-spacing: 0.04em;
+}
+
+/* Scroll Cue */
+.athar-hero-scroll-cue {
+  position: absolute;
+  inset-block-end: 1.5rem;
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  z-index: 4;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  transition: color var(--duration-fast) ease;
+}
+
+.athar-hero-scroll-cue:hover {
+  color: var(--color-bronze-light);
+}
+
+.athar-hero-scroll-cue svg {
+  animation: gentleBounce 2.6s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .athar-hero {
+    min-height: auto;
+    padding-block: calc(var(--nav-height) + 2rem) 5rem;
+  }
+
+  .athar-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .athar-hero-content {
+    align-items: center;
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .athar-hero-eyebrow {
+    padding-inline-start: 0;
+  }
+
+  .athar-hero-eyebrow::before {
+    display: none;
+  }
+
+  .athar-hero-ctas {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .athar-hero-bottle-img {
+    aspect-ratio: 4 / 4.6;
+    object-position: center;
+  }
+
+  .athar-hero-caption {
+    inset-inline-end: 0.85rem;
+    inset-block-end: 0.85rem;
+    font-size: 0.74rem;
+  }
+
+  .athar-hero-scroll-cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .athar-bronze-particle,
+  .athar-hero-scroll-cue svg {
+    animation: none;
+  }
+
+  .athar-hero-bottle-frame,
+  .athar-hero-bottle-img {
+    transition: none;
+    transform: none !important;
+  }
+}

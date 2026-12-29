@@ -1,0 +1,311 @@
+.athar-pyramid-section {
+  position: relative;
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  background:
+    radial-gradient(ellipse 68% 44% at 80% 18%, rgba(15, 42, 38, 0.48), transparent 70%),
+    linear-gradient(180deg, #081018 0%, var(--color-navy) 48%, #09121c 100%);
+  border-block-start: 1px solid rgba(200, 155, 110, 0.12);
+}
+
+/* Interactive Architectural Pyramid Diagram */
+.pyramid-nav-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 780px;
+  margin-inline: auto;
+  margin-block-end: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.pyramid-tier-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.95rem 1.5rem;
+  background: rgba(14, 23, 35, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    border-color var(--duration-base) var(--ease-luxury),
+    background-color var(--duration-base) var(--ease-luxury),
+    transform var(--duration-fast) var(--ease-luxury),
+    box-shadow var(--duration-base) var(--ease-luxury);
+  text-align: center;
+}
+
+.pyramid-tier-btn.tier-top {
+  width: min(64%, 460px);
+}
+
+.pyramid-tier-btn.tier-heart {
+  width: min(82%, 600px);
+}
+
+.pyramid-tier-btn.tier-base {
+  width: 100%;
+}
+
+.pyramid-tier-btn:hover {
+  border-color: var(--border-bronze);
+  background: rgba(15, 42, 38, 0.52);
+  transform: translateY(-2px);
+}
+
+.pyramid-tier-btn.is-active {
+  border-color: var(--color-bronze);
+  background: linear-gradient(135deg, rgba(15, 42, 38, 0.85), rgba(200, 155, 110, 0.14));
+  box-shadow: 0 12px 32px rgba(200, 155, 110, 0.14);
+}
+
+.tier-en {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--color-bronze);
+}
+
+.tier-ar {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-pearl);
+}
+
+.pyramid-show-all-btn {
+  margin-block-start: 0.45rem;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.84rem;
+  color: var(--color-bronze-light);
+  border: 1px solid var(--border-bronze);
+  border-radius: 999px;
+  background: rgba(200, 155, 110, 0.08);
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.pyramid-show-all-btn:hover {
+  background: rgba(200, 155, 110, 0.2);
+  color: var(--color-pearl);
+}
+
+/* Layer Stack */
+.pyramid-layers-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.pyramid-layer {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: linear-gradient(145deg, rgba(14, 23, 35, 0.78), rgba(10, 17, 26, 0.92));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-base) var(--ease-luxury);
+}
+
+.pyramid-layer.is-highlighted {
+  border-color: var(--border-bronze);
+}
+
+.pyramid-layer-meta {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.4fr);
+  align-items: end;
+  gap: 1rem 2rem;
+  padding-block-end: 1.75rem;
+  margin-block-end: 1.85rem;
+  border-block-end: 1px solid rgba(232, 227, 218, 0.08);
+}
+
+.pyramid-layer-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pyramid-step-num {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  line-height: 1;
+  color: var(--color-bronze);
+  opacity: 0.9;
+}
+
+.pyramid-layer-en {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--color-bronze);
+  margin-block-end: 0.15rem;
+}
+
+.pyramid-layer-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  color: var(--color-pearl);
+  line-height: 1.2;
+}
+
+.pyramid-layer-timing {
+  font-size: 0.84rem;
+  color: var(--color-bronze-light);
+  justify-self: end;
+}
+
+.pyramid-layer-summary {
+  grid-column: 1 / -1;
+  font-size: 0.98rem;
+  color: var(--color-muted);
+  max-width: 780px;
+}
+
+/* Ingredient Cards */
+.pyramid-ingredients-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.pyramid-ingredients-grid.pyramid-count-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pyramid-ingredients-grid.pyramid-count-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ingredient-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 14, 22, 0.82);
+  border: 1px solid rgba(232, 227, 218, 0.08);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-luxury),
+    border-color var(--duration-base) var(--ease-luxury),
+    box-shadow var(--duration-base) var(--ease-luxury);
+}
+
+.ingredient-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-bronze);
+  box-shadow: 0 20px 44px rgba(2, 5, 10, 0.55);
+}
+
+.ingredient-photo-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #060b11;
+}
+
+.ingredient-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-luxury);
+}
+
+.ingredient-card:hover .ingredient-photo {
+  transform: scale(1.06);
+}
+
+.ingredient-origin-tag {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  background: rgba(10, 17, 26, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 155, 110, 0.25);
+  border-radius: var(--radius-sm);
+  font-size: 0.74rem;
+  color: var(--color-ivory);
+}
+
+.ingredient-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem 1.4rem 1.45rem;
+}
+
+.ingredient-titles {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.ingredient-name-ar {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  color: var(--color-pearl);
+  line-height: 1.2;
+}
+
+.ingredient-name-en {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+}
+
+.ingredient-desc {
+  font-size: 0.92rem;
+  color: var(--color-muted);
+  line-height: 1.8;
+  margin-block-end: 1.1rem;
+  flex: 1;
+}
+
+.ingredient-filter-link {
+  align-self: flex-start;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-bronze-light);
+  padding-block-end: 0.15rem;
+  border-block-end: 1px solid rgba(200, 155, 110, 0.4);
+  transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.ingredient-filter-link:hover {
+  color: var(--color-pearl);
+  border-color: var(--color-pearl);
+}
+
+@media (max-width: 960px) {
+  .pyramid-ingredients-grid.pyramid-count-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pyramid-layer-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .pyramid-layer-timing {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .pyramid-tier-btn.tier-top,
+  .pyramid-tier-btn.tier-heart,
+  .pyramid-tier-btn.tier-base {
+    width: 100%;
+  }
+
+  .pyramid-ingredients-grid.pyramid-count-2,
+  .pyramid-ingredients-grid.pyramid-count-3 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,289 @@
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, rgba(16, 26, 39, 0.88) 0%, rgba(10, 17, 26, 0.96) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-base) var(--ease-luxury),
+    border-color var(--duration-base) var(--ease-luxury),
+    box-shadow var(--duration-base) var(--ease-luxury);
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-bronze);
+  box-shadow: 0 26px 56px rgba(2, 5, 10, 0.65), 0 0 0 1px rgba(200, 155, 110, 0.14);
+}
+
+.product-card-media {
+  position: relative;
+  aspect-ratio: 3 / 3.7;
+  overflow: hidden;
+  background: #060b11;
+}
+
+.product-card-image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s var(--ease-luxury);
+}
+
+.product-card:hover .product-card-img {
+  transform: scale(1.045);
+}
+
+.product-edition-tag {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  padding: 0.32rem 0.78rem;
+  background: rgba(10, 17, 26, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(200, 155, 110, 0.32);
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-bronze-light);
+}
+
+.product-wishlist-btn {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 17, 26, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 227, 218, 0.18);
+  color: var(--color-ivory);
+  transition:
+    transform var(--duration-fast) var(--ease-luxury),
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.product-wishlist-btn:hover {
+  transform: scale(1.06);
+  border-color: var(--color-bronze);
+  color: var(--color-bronze-light);
+}
+
+.product-wishlist-btn.is-active {
+  background: rgba(15, 42, 38, 0.92);
+  border-color: var(--color-bronze);
+  color: var(--color-bronze);
+}
+
+.product-family-overlay {
+  position: absolute;
+  inset-block-end: 0.9rem;
+  inset-inline-start: 1rem;
+  padding: 0.28rem 0.72rem;
+  background: rgba(15, 42, 38, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(200, 155, 110, 0.22);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  color: var(--color-pearl);
+}
+
+/* Body */
+.product-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.45rem 1.4rem 1.5rem;
+  gap: 1rem;
+}
+
+.product-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.product-name-en {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--color-bronze);
+  margin-block-end: 0.15rem;
+}
+
+.product-name-ar {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--color-pearl);
+}
+
+.product-name-ar a:hover {
+  color: var(--color-bronze-light);
+}
+
+.product-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.product-price-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-bronze-light);
+  line-height: 1.2;
+}
+
+.product-price-size {
+  font-size: 0.74rem;
+  color: var(--color-muted);
+}
+
+.product-short-desc {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  line-height: 1.75;
+  flex: 1;
+}
+
+.product-notes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.product-note-chip {
+  font-size: 0.75rem;
+  color: var(--color-ivory);
+  background: rgba(232, 227, 218, 0.05);
+  border: 1px solid rgba(232, 227, 218, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 0.22rem 0.62rem;
+}
+
+/* Specs */
+.product-specs-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.72rem;
+  border-block: 1px solid rgba(232, 227, 218, 0.08);
+  font-size: 0.78rem;
+  color: var(--color-ivory);
+  flex-wrap: wrap;
+}
+
+.product-spec-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-muted);
+}
+
+.product-spec-item svg {
+  color: var(--color-bronze);
+  flex-shrink: 0;
+}
+
+.projection-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-inline-start: 0.25rem;
+}
+
+.projection-bars i {
+  display: block;
+  width: 5px;
+  height: 10px;
+  border-radius: 1px;
+  background: rgba(232, 227, 218, 0.15);
+}
+
+.projection-bars i.is-filled {
+  background: var(--color-bronze);
+}
+
+/* Size Switcher */
+.product-size-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.size-pill-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.52rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: rgba(232, 227, 218, 0.03);
+  border: 1px solid rgba(232, 227, 218, 0.12);
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.size-pill-btn:hover {
+  border-color: rgba(200, 155, 110, 0.45);
+}
+
+.size-pill-btn.is-selected {
+  background: rgba(15, 42, 38, 0.72);
+  border-color: var(--color-bronze);
+}
+
+.size-pill-ml {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-pearl);
+  line-height: 1.3;
+}
+
+.size-pill-price {
+  font-size: 0.74rem;
+  color: var(--color-bronze-light);
+}
+
+/* Actions */
+.product-card-actions {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 0.65rem;
+  margin-block-start: 0.2rem;
+}
+
+.product-add-btn,
+.product-details-btn {
+  padding: 0.78rem 0.95rem;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 420px) {
+  .product-card-actions {
+    grid-template-columns: 1fr;
+  }
+}

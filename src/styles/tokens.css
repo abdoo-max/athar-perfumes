@@ -1,0 +1,45 @@
+:root {
+  /* Brand Palette */
+  --color-navy: #0a111a;
+  --color-navy-elevated: #0e1723;
+  --color-navy-deep: #060b11;
+  --color-emerald: #0f2a26;
+  --color-emerald-soft: #143631;
+  --color-bronze: #c89b6e;
+  --color-bronze-light: #dfbc96;
+  --color-bronze-dark: #9b7047;
+  --color-pearl: #f2efe9;
+  --color-ivory: #e8e3da;
+  --color-muted: #a8aaa8;
+  --color-muted-soft: #7f8688;
+
+  /* Glass & Borders */
+  --glass-bg: rgba(14, 23, 35, 0.62);
+  --glass-bg-strong: rgba(10, 17, 26, 0.84);
+  --glass-emerald: rgba(15, 42, 38, 0.42);
+  --border-subtle: rgba(200, 155, 110, 0.16);
+  --border-bronze: rgba(200, 155, 110, 0.36);
+  --border-ivory: rgba(232, 227, 218, 0.1);
+
+  /* Typography */
+  --font-display: 'Amiri', Georgia, serif;
+  --font-body: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1320px;
+  --nav-height: 82px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+
+  /* Elevation & Glow */
+  --shadow-editorial: 0 24px 60px rgba(3, 6, 10, 0.55);
+  --shadow-card: 0 18px 42px rgba(4, 8, 13, 0.42);
+  --shadow-bronze: 0 10px 34px rgba(200, 155, 110, 0.16);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-base: 420ms;
+  --duration-slow: 760ms;
+}
