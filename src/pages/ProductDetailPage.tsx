@@ -183,7 +183,11 @@ export const ProductDetailPage: React.FC = () => {
                 type="button"
                 id="detail-add-to-cart"
                 className="btn btn-primary detail-add-btn"
-                onClick={() => addToCart(product.id, activeSize.ml, product.nameAr)}
+                onClick={() =>
+                  addToCart(product.id, activeSize.ml, product.nameAr, undefined, {
+                    openDrawer: true,
+                  })
+                }
               >
                 <ShoppingBag size={18} strokeWidth={1.7} />
                 <span>أضف للسلة — {formatPriceQAR(activeSize.priceQAR)}</span>
@@ -242,16 +246,25 @@ export const ProductDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Engraving & Packaging Info */}
+            {/* Optional Engraving Before Adding to Cart */}
             <div className="detail-atelier-cards">
               <div className="atelier-info-card">
                 <div className="atelier-info-head">
                   <Sparkles size={17} strokeWidth={1.6} />
-                  <h3>خيارات النقش الشخصي</h3>
+                  <h3>خيارات النقش البرونزي الشخصي (اختياري)</h3>
                 </div>
-                <p>
-                  هذا الإصدار مؤهّل للنقش البرونزي الشخصي حتى ١٢ حرفاً على القارورة أو بطاقة
-                  الإهداء الفاخرة (سيُفعّل استوديو المعاينة الفورية للنقش في المرحلة الثالثة).
+                <p style={{ marginBottom: '0.85rem' }}>
+                  أضف نقشاً برونزياً مخصصاً حتى ١٢ حرفاً على القارورة أو بطاقة الإهداء، أو{' '}
+                  <Link
+                    to="/#engraving"
+                    style={{
+                      color: 'var(--color-bronze-light)',
+                      borderBottom: '1px solid var(--hairline-strong)',
+                    }}
+                  >
+                    جرّب المعاينة المباشرة في استوديو النقش
+                  </Link>
+                  .
                 </p>
               </div>
 

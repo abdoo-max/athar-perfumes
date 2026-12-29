@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { HeroSection } from '../components/HeroSection';
 import { FragrancePyramid } from '../components/FragrancePyramid';
 import { CollectionSection } from '../components/CollectionSection';
-import { siteConfig, type PerfumeCategory } from '../config/siteConfig';
+import { ScentQuizSection } from '../components/ScentQuizSection';
+import { EngravingStudioSection } from '../components/EngravingStudioSection';
+import { BrandStorySection } from '../components/BrandStorySection';
+import { FaqSection } from '../components/FaqSection';
+import { type PerfumeCategory } from '../config/siteConfig';
 
 interface HomePageProps {
   wishlistFilterTrigger: number;
@@ -11,11 +15,23 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({ wishlistFilterTrigger }) => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const [selectedCategory, setSelectedCategory] = useState<PerfumeCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [wishlistOnly, setWishlistOnly] = useState(
     () => searchParams.get('wishlist') === '1'
   );
+  const [engravingProductId, setEngravingProductId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace('#', '');
+      window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+  }, [location.hash]);
 
   useEffect(() => {
     if (searchParams.get('wishlist') === '1') {
@@ -33,7 +49,6 @@ export const HomePage: React.FC<HomePageProps> = ({ wishlistFilterTrigger }) => 
   const handleSelectIngredient = (ingredientNameAr: string) => {
     setWishlistOnly(false);
     setSelectedCategory('all');
-    // Match root Arabic keyword cleanly (strip leading "ال")
     const rootTerm = ingredientNameAr.startsWith('ال')
       ? ingredientNameAr.slice(2)
       : ingredientNameAr;
@@ -42,6 +57,14 @@ export const HomePage: React.FC<HomePageProps> = ({ wishlistFilterTrigger }) => 
     const collectionEl = document.getElementById('collection');
     if (collectionEl) {
       collectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleEngraveRecommended = (productId: string) => {
+    setEngravingProductId(productId);
+    const engravingEl = document.getElementById('engraving');
+    if (engravingEl) {
+      engravingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -57,23 +80,10 @@ export const HomePage: React.FC<HomePageProps> = ({ wishlistFilterTrigger }) => 
         wishlistOnly={wishlistOnly}
         onToggleWishlistOnly={() => setWishlistOnly((prev) => !prev)}
       />
-
-      {/* Subtle Phase 1 End-of-Page Editorial Sign-Off (Full Story, FAQ & Footer arrive in Phases 3–4) */}
-      <div
-        style={{
-          borderTop: '1px solid rgba(200, 155, 110, 0.14)',
-          padding: '2.5rem 1.25rem',
-          textAlign: 'center',
-          color: 'var(--color-muted)',
-          fontSize: '0.84rem',
-          background: '#070d14',
-        }}
-      >
-        <p style={{ color: 'var(--color-pearl)', fontFamily: 'var(--font-display)', fontSize: '1.25rem', marginBottom: '0.35rem' }}>
-          {siteConfig.brand.fullTitle}
-        </p>
-        <p>{siteConfig.brand.taglineAr}</p>
-      </div>
+      <ScentQuizSection onEngraveRecommended={handleEngraveRecommended} />
+      <EngravingStudioSection selectedProductIdFromQuiz={engravingProductId} />
+      <BrandStorySection />
+      <FaqSection />
     </main>
   );
 };

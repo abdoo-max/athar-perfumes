@@ -122,20 +122,8 @@ export const siteConfig = {
     { id: 'hero', label: 'الرئيسية', href: '/#hero', availableInPhase1: true },
     { id: 'collection', label: 'المنيو', href: '/#collection', availableInPhase1: true },
     { id: 'pyramid', label: 'المكونات', href: '/#pyramid', availableInPhase1: true },
-    {
-      id: 'quiz',
-      label: 'اكتشف أثرك',
-      href: '/#discover',
-      availableInPhase1: false,
-      upcomingPhaseNote: 'اختبار "اكتشف أثرك" واستوديو النقش الشخصي ضمن المرحلة الثالثة.',
-    },
-    {
-      id: 'story',
-      label: 'القصة',
-      href: '/#story',
-      availableInPhase1: false,
-      upcomingPhaseNote: 'قصة دار أَثَر والأسئلة الشائعة ضمن المرحلة الرابعة.',
-    },
+    { id: 'quiz', label: 'اكتشف أثرك', href: '/#discover', availableInPhase1: true },
+    { id: 'story', label: 'القصة', href: '/#story', availableInPhase1: true },
   ] as NavItem[],
 
   hero: {

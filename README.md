@@ -1,15 +1,18 @@
 # أَثَر | ATHAR — Luxury Niche Perfume E-Commerce Website
 
-A luxury Arabic RTL e-commerce web application for the Qatari niche perfume house **أَثَر | ATHAR**, priced in Qatari Riyal (**QAR / ر.ق**).
+A complete luxury Arabic RTL e-commerce web application for the Qatari niche perfume house **أَثَر | ATHAR**, priced in Qatari Riyal (**QAR / ر.ق**).
 
-## Live Preview
+## Live Website
 - **GitHub Pages:** https://abdoo-max.github.io/athar-perfumes/
 
-## Development Phases
-- **Phase 1 (Complete):** Brand identity, fixed Arabic RTL navigation, cinematic 3D-tilt hero, interactive 3-tier fragrance pyramid, 6-perfume collection with category filters, instant search, `localStorage` wishlist, dynamic 50ml/100ml QAR pricing, and dedicated multi-photo product detail pages.
-- **Phase 2 (Pending Approval):** Slide-in shopping cart, quantity/removal controls, checkout page with Qatar mobile validation, and WhatsApp order integration.
-- **Phase 3 (Pending Approval):** 3-step fragrance discovery quiz and live bronze engraving preview studio.
-- **Phase 4 (Pending Approval):** Editorial brand story, FAQ accordion, newsletter interface, luxury footer, and final polish.
+## Key Features
+- **Scroll-Scrubbed Cinematic Hero:** Sticky reversible 3-beat Framer Motion scroll-scrubbed experience with full-bleed melted bottle photography, depth watermark, and bronze olfactory chapter transitions.
+- **Interactive Fragrance Pyramid:** 3 scroll-revealed layers (Top, Heart, Base) with macro photography and collection cross-filtering.
+- **Pearl Sand Editorial Collection (`#F2EFE9`):** 6 original Qatari niche perfumes with category filters, instant Arabic/English search, `localStorage` wishlist, dynamic 50ml/100ml QAR pricing, and dedicated multi-photo product detail pages.
+- **Discover Your Scent («اكتشف أثرك»):** 3-step interactive fragrance quiz with deterministic recommendation logic and direct cart/engraving handoff.
+- **Live Bronze Engraving Studio:** Real-time metallic bronze engraving preview (up to 12 characters, Arabic & English) on either the perfume bottle or a linen gift card, preserved per cart item.
+- **Slide-In Cart, Qatar Checkout & WhatsApp Integration:** Full quantity/removal controls, `localStorage` persistence, Qatar 8-digit mobile validation, COD & Payment Link options, and encoded Arabic WhatsApp order generation (`src/config/siteConfig.ts` -> `WHATSAPP_NUMBER`).
+- **Brand Story, FAQ Accordion & Luxury Footer:** Pearl Sand editorial story, 7-question FAQ accordion, frontend-only validated newsletter, and VXR Web Studio signature.
 
 ## Local Development
 ```bash

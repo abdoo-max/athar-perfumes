@@ -1,0 +1,348 @@
+.athar-engraving-section {
+  position: relative;
+  padding-block: clamp(5.5rem, 9.5vw, 9rem);
+  background:
+    radial-gradient(ellipse 64% 52% at 78% 36%, rgba(200, 155, 110, 0.09), transparent 68%),
+    radial-gradient(ellipse 54% 48% at 22% 72%, rgba(15, 42, 38, 0.48), transparent 70%),
+    var(--color-navy);
+  border-block-start: 1px solid var(--hairline);
+}
+
+.engraving-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+/* Preview Stage */
+.engraving-preview-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.engraving-bottle-canvas {
+  position: relative;
+  width: min(100%, 480px);
+  background: radial-gradient(
+    ellipse 72% 65% at 50% 48%,
+    rgba(200, 155, 110, 0.14),
+    rgba(15, 42, 38, 0.24) 48%,
+    transparent 76%
+  );
+}
+
+.engraving-bottle-photo {
+  width: 100%;
+  aspect-ratio: 3 / 3.85;
+  object-fit: cover;
+}
+
+/* Realistic Debossed Metallic Bronze Engraving Plate Integrated Into Lower Glass Facet */
+.engraving-etch-anchor {
+  position: absolute;
+  inset-block-end: 17%;
+  inset-inline: 18%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.engraving-etch-plate {
+  position: relative;
+  min-width: 195px;
+  max-width: 100%;
+  padding: 0.62rem 1.2rem 0.7rem;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    rgba(10, 17, 26, 0.72) 0%,
+    rgba(19, 29, 39, 0.64) 52%,
+    rgba(8, 13, 20, 0.78) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 194, 157, 0.42);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(243, 222, 194, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.engraving-etch-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    118deg,
+    transparent 35%,
+    rgba(243, 222, 194, 0.22) 49%,
+    transparent 62%
+  );
+  animation: bronzeSheenSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes bronzeSheenSweep {
+  0%,
+  100% {
+    transform: translateX(45%);
+  }
+  50% {
+    transform: translateX(-45%);
+  }
+}
+
+.engraving-etch-micro {
+  display: block;
+  font-size: 0.52rem;
+  letter-spacing: 0.26em;
+  color: rgba(200, 155, 110, 0.78);
+  margin-block-end: 0.22rem;
+}
+
+.engraving-etch-text {
+  position: relative;
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  background: linear-gradient(135deg, #f6e4c9 0%, #d8ae81 42%, #b58455 72%, #f1d9b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 8px rgba(200, 155, 110, 0.28));
+}
+
+.engraving-etch-text.is-latin {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+}
+
+/* Tactile Collector Gift Card Preview */
+.engraving-card-canvas {
+  width: min(100%, 490px);
+  padding-block: 1.5rem;
+}
+
+.luxury-gift-card {
+  position: relative;
+  aspect-ratio: 1.58 / 1;
+  padding: 1.1rem;
+  background:
+    radial-gradient(ellipse 90% 80% at 15% 12%, rgba(15, 42, 38, 0.92), transparent 65%),
+    radial-gradient(ellipse 65% 65% at 88% 88%, rgba(200, 155, 110, 0.14), transparent 65%),
+    linear-gradient(145deg, #0b1420 0%, #070d14 100%);
+  border: 1px solid rgba(200, 155, 110, 0.45);
+  box-shadow:
+    0 30px 68px rgba(2, 5, 10, 0.72),
+    inset 0 1px 0 rgba(243, 222, 194, 0.2);
+}
+
+.gift-card-inner-frame {
+  height: 100%;
+  border: 1px solid rgba(200, 155, 110, 0.24);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gift-card-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  gap: 0.2rem;
+}
+
+.gift-card-ar {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--color-bronze-light);
+}
+
+.gift-card-en {
+  font-size: 0.58rem;
+  letter-spacing: 0.34em;
+  color: rgba(200, 155, 110, 0.72);
+}
+
+.gift-card-inscription-zone {
+  text-align: center;
+  padding-block: 0.85rem;
+  border-block: 1px solid rgba(200, 155, 110, 0.16);
+}
+
+.gift-card-label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--color-muted);
+  margin-block-end: 0.45rem;
+}
+
+.gift-card-engraved-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.25;
+  background: linear-gradient(135deg, #f8e8cf 0%, #d9b084 48%, #a97748 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+}
+
+.gift-card-engraved-text.is-latin {
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+}
+
+.gift-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: rgba(232, 227, 218, 0.68);
+  letter-spacing: 0.06em;
+}
+
+/* Atelier Controls */
+.engraving-controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+}
+
+.engraving-control-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.engraving-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-bronze-light);
+  letter-spacing: 0.04em;
+}
+
+.engraving-select,
+.engraving-text-input {
+  width: 100%;
+  padding: 0.88rem 1rem;
+  background: rgba(14, 23, 35, 0.65);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sharp);
+  font-size: 0.94rem;
+  color: var(--color-pearl);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.engraving-select option {
+  background: var(--color-navy);
+  color: var(--color-pearl);
+}
+
+.engraving-select:focus,
+.engraving-text-input:focus {
+  outline: none;
+  border-color: var(--color-bronze);
+}
+
+.engraving-target-tabs,
+.engraving-size-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.engraving-target-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.88rem 1rem;
+  border: 1px solid var(--hairline-ivory);
+  border-radius: var(--radius-sharp);
+  color: var(--color-ivory);
+  font-size: 0.88rem;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.engraving-target-btn:hover {
+  border-color: var(--hairline-strong);
+}
+
+.engraving-target-btn.is-selected {
+  background: rgba(15, 42, 38, 0.52);
+  border-color: var(--color-bronze);
+  color: var(--color-bronze-light);
+}
+
+.engraving-input-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.engraving-char-counter {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.engraving-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.engraving-preset-chip {
+  padding: 0.28rem 0.8rem;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  border: 1px solid var(--hairline-ivory);
+  border-radius: var(--radius-sharp);
+  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.engraving-preset-chip:hover {
+  border-color: var(--color-bronze);
+  color: var(--color-bronze-light);
+}
+
+.engraving-add-btn {
+  width: 100%;
+  padding-block: 1.02rem;
+}
+
+.engraving-helper-note {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+@media (max-width: 920px) {
+  .engraving-studio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .engraving-target-tabs,
+  .engraving-size-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engraving-etch-sheen {
+    animation: none;
+  }
+}

@@ -169,7 +169,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
           <button
             type="button"
             className="btn btn-primary product-add-btn"
-            onClick={() => addToCart(product.id, activeSize.ml, product.nameAr)}
+            onClick={() =>
+              addToCart(product.id, activeSize.ml, product.nameAr, undefined, {
+                openDrawer: true,
+              })
+            }
           >
             <ShoppingBag size={15} strokeWidth={1.6} />
             <span>أضف للسلة</span>

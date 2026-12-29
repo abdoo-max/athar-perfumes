@@ -1,0 +1,113 @@
+.athar-story-section {
+  position: relative;
+  padding-block: clamp(6rem, 10vw, 9.5rem);
+  background:
+    radial-gradient(ellipse 60% 45% at 14% 20%, rgba(200, 155, 110, 0.14), transparent 68%),
+    var(--color-pearl);
+  color: var(--color-navy);
+  border-block-start: 1px solid rgba(10, 17, 26, 0.12);
+}
+
+.athar-story-section .section-eyebrow {
+  color: var(--color-bronze-dark);
+}
+
+.story-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(3rem, 5.5vw, 6rem);
+  align-items: start;
+}
+
+.story-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.4vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--color-navy);
+  margin-block-end: 1.45rem;
+}
+
+.story-lead {
+  font-size: 1.06rem;
+  font-weight: 400;
+  color: #2f3a43;
+  line-height: 2;
+  margin-block-end: 2.75rem;
+}
+
+.story-pillars-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.story-pillar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 1.15rem;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid rgba(10, 17, 26, 0.14);
+}
+
+.story-pillar:last-child {
+  border-block-end: 1px solid rgba(10, 17, 26, 0.14);
+}
+
+.story-pillar-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--color-bronze-dark);
+}
+
+.story-pillar h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-navy);
+  margin-block-end: 0.45rem;
+}
+
+.story-pillar p {
+  font-size: 0.92rem;
+  color: #424d56;
+  line-height: 1.88;
+}
+
+/* Visuals Column */
+.story-visuals-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.story-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.story-parallax-frame {
+  overflow: hidden;
+  background: #0a111a;
+  will-change: transform;
+}
+
+.story-parallax-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+.story-figure figcaption {
+  font-size: 0.8rem;
+  color: #556068;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid rgba(10, 17, 26, 0.14);
+}
+
+@media (max-width: 960px) {
+  .story-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+}

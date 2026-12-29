@@ -13,7 +13,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenWishlistFilter }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { cartCount, wishlistIds, showToast } = useStore();
+  const { cartCount, wishlistIds, openCart } = useStore();
   const location = useLocation();
   const navigate = useNavigate();
   const { scrollY } = useScroll();
@@ -42,15 +42,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWishlistFilter }) => {
     event.preventDefault();
     setMobileMenuOpen(false);
 
-    if (!item.availableInPhase1) {
-      showToast(item.upcomingPhaseNote ?? 'هذا القسم قيد الإعداد للمرحلة القادمة.', 'emerald');
-      return;
-    }
-
     const sectionId = item.href.replace('/#', '');
     if (location.pathname !== '/') {
       navigate('/');
-      window.setTimeout(() => scrollToSection(sectionId), 120);
+      window.setTimeout(() => scrollToSection(sectionId), 140);
     } else {
       scrollToSection(sectionId);
     }
@@ -70,11 +65,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWishlistFilter }) => {
   };
 
   const handleCartClick = () => {
-    if (cartCount === 0) {
-      showToast('سلتك فارغة حالياً — أضف عطرك المفضل من المنيو. (سلة التسوق والدفع عبر واتساب في المرحلة الثانية)', 'bronze');
-    } else {
-      showToast(`لديك ${cartCount} عطر في السلة — ستتفعّل شاشة السلة وإتمام الطلب عبر واتساب في المرحلة الثانية.`, 'bronze');
-    }
+    setMobileMenuOpen(false);
+    openCart();
   };
 
   const primaryLinks = siteConfig.navigation.slice(0, 3);
