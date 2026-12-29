@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { StoreProvider } from './context/StoreContext';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Navbar } from './components/Navbar';
 import { Toast } from './components/Toast';
 import { HomePage } from './pages/HomePage';
@@ -10,25 +12,28 @@ export const App: React.FC = () => {
   const [wishlistFilterTrigger, setWishlistFilterTrigger] = useState(0);
 
   return (
-    <StoreProvider>
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <Navbar
-          onOpenWishlistFilter={() => setWishlistFilterTrigger((n) => n + 1)}
-        />
-        <Routes>
-          <Route
-            path="/"
-            element={<HomePage wishlistFilterTrigger={wishlistFilterTrigger} />}
+    <MotionConfig reducedMotion="user">
+      <StoreProvider>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <ScrollProgressBar />
+          <Navbar
+            onOpenWishlistFilter={() => setWishlistFilterTrigger((n) => n + 1)}
           />
-          <Route path="/product/:slug" element={<ProductDetailPage />} />
-          <Route
-            path="*"
-            element={<HomePage wishlistFilterTrigger={wishlistFilterTrigger} />}
-          />
-        </Routes>
-        <Toast />
-      </BrowserRouter>
-    </StoreProvider>
+          <Routes>
+            <Route
+              path="/"
+              element={<HomePage wishlistFilterTrigger={wishlistFilterTrigger} />}
+            />
+            <Route path="/product/:slug" element={<ProductDetailPage />} />
+            <Route
+              path="*"
+              element={<HomePage wishlistFilterTrigger={wishlistFilterTrigger} />}
+            />
+          </Routes>
+          <Toast />
+        </BrowserRouter>
+      </StoreProvider>
+    </MotionConfig>
   );
 };
 

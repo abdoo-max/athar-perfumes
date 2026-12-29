@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Clock, Heart, ShoppingBag, Wind } from 'lucide-react';
 import { formatPriceQAR, type PerfumeProduct } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
@@ -10,9 +11,19 @@ interface ProductCardProps {
   index: number;
 }
 
+const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
   const [selectedSizeMl, setSelectedSizeMl] = useState<50 | 100>(100);
   const { isWishlisted, toggleWishlist, addToCart } = useStore();
+  const cardRef = useRef<HTMLElement | null>(null);
+
+  // Subtle scroll-linked parallax on each bottle image
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start end', 'end start'],
+  });
+  const bottleY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
 
   const activeSize =
     product.sizes.find((s) => s.ml === selectedSizeMl) ?? product.sizes[0];
@@ -25,12 +36,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
   ].filter(Boolean);
 
   return (
-    <article
+    <motion.article
+      ref={cardRef}
       className="product-card"
       data-product-slug={product.slug}
-      style={{ animationDelay: `${index * 60}ms` }}
+      initial={{ opacity: 0, y: 52, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: 0.8,
+        delay: (index % 3) * 0.12,
+        ease: LUXURY_EASE,
+      }}
     >
-      {/* Editorial Top Meta Line (No Boxed Badges Over Photo) */}
+      {/* Editorial Top Meta Line */}
       <div className="product-editorial-top">
         <span className="product-edition-num">
           {product.editionNumber} · {product.familyAr}
@@ -55,7 +74,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
         </button>
       </div>
 
-      {/* Borderless Melted Studio Bottle Stage with Soft Ambient Glow */}
+      {/* Borderless Melted Studio Bottle Stage with Scroll Parallax & Smooth Hover */}
       <div className="product-card-media">
         <div className="product-ambient-glow" aria-hidden="true" />
         <Link
@@ -63,17 +82,24 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
           className="product-card-image-link"
           aria-label={`عرض تفاصيل عطر ${product.nameAr}`}
         >
-          <picture>
-            <source media="(max-width: 640px)" srcSet={product.images.mobile} />
-            <img
-              src={product.images.primary}
-              alt={`${product.nameAr} — ${product.nameEn}`}
-              className="product-card-img"
-              loading="lazy"
-              width={864}
-              height={1152}
-            />
-          </picture>
+          <motion.div
+            className="product-card-parallax-layer"
+            style={{ y: bottleY }}
+            whileHover={{ y: -8, scale: 1.035 }}
+            transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+          >
+            <picture>
+              <source media="(max-width: 640px)" srcSet={product.images.mobile} />
+              <img
+                src={product.images.primary}
+                alt={`${product.nameAr} — ${product.nameEn}`}
+                className="product-card-img"
+                loading="lazy"
+                width={864}
+                height={1152}
+              />
+            </picture>
+          </motion.div>
         </Link>
       </div>
 
@@ -158,6 +184,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
           </Link>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 };

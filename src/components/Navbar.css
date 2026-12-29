@@ -4,23 +4,27 @@
   inset-inline: 0;
   z-index: 500;
   height: var(--nav-height);
-  background: linear-gradient(180deg, rgba(10, 17, 26, 0.72) 0%, rgba(10, 17, 26, 0) 100%);
+  background: transparent;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
   border-block-end: 1px solid transparent;
   transition:
-    background-color var(--duration-base) var(--ease-luxury),
-    border-color var(--duration-base) var(--ease-luxury),
-    backdrop-filter var(--duration-base) var(--ease-luxury),
-    height var(--duration-base) var(--ease-luxury);
+    background-color 0.45s var(--ease-luxury),
+    border-color 0.45s var(--ease-luxury),
+    backdrop-filter 0.45s var(--ease-luxury),
+    -webkit-backdrop-filter 0.45s var(--ease-luxury),
+    height 0.45s var(--ease-luxury),
+    box-shadow 0.45s var(--ease-luxury);
 }
 
 .athar-nav.is-scrolled,
 .athar-nav.is-menu-open {
   height: 74px;
-  background: rgba(10, 17, 26, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-block-end-color: var(--border-subtle);
-  box-shadow: 0 10px 32px rgba(3, 6, 10, 0.4);
+  background: rgba(10, 17, 26, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-block-end-color: rgba(200, 155, 110, 0.22);
+  box-shadow: 0 12px 34px rgba(3, 6, 10, 0.42);
 }
 
 .athar-nav-inner {

@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { Heart, Search, X } from 'lucide-react';
 import { siteConfig, type PerfumeCategory } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
-import { useReveal } from '../hooks/useReveal';
 import { ProductCard } from './ProductCard';
 import './CollectionSection.css';
 
@@ -14,6 +14,8 @@ interface CollectionSectionProps {
   wishlistOnly: boolean;
   onToggleWishlistOnly: () => void;
 }
+
+const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function normalizeArabicText(value: string): string {
   return value
@@ -34,7 +36,6 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
   onToggleWishlistOnly,
 }) => {
   const { wishlistIds } = useStore();
-  const { ref: headerRef, isVisible: headerVisible } = useReveal<HTMLDivElement>(0.12);
 
   const filteredProducts = useMemo(() => {
     const query = normalizeArabicText(searchQuery);
@@ -80,9 +81,12 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
   return (
     <section id="collection" className="athar-collection-section" aria-labelledby="collection-heading">
       <div className="container">
-        <div
-          ref={headerRef}
-          className={`section-header reveal ${headerVisible ? 'is-visible' : ''}`}
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, ease: LUXURY_EASE }}
         >
           <span className="section-eyebrow">المنيو الخاص · Collection</span>
           <h2 id="collection-heading" className="section-title">
@@ -92,10 +96,16 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
             ستة توقيعات عطرية متفردة صُمّمت بعناية لتجمع أصالة العود والشرق برهافة العطور
             الفرنسية النيش. اختر الحجم المناسب لاستعراض السعر الفوري بالريال القطري.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Filter, Instant Search & Wishlist Bar */}
-        <div className="collection-toolbar">
+        {/* Hairline Filter, Instant Search & Wishlist Bar */}
+        <motion.div
+          className="collection-toolbar"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: LUXURY_EASE }}
+        >
           <div className="collection-categories" role="tablist" aria-label="تصنيفات العطور">
             {siteConfig.categories.map((category) => {
               const isSelected = !wishlistOnly && selectedCategory === category.id;
@@ -157,7 +167,7 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
               </button>
             )}
           </div>
-        </div>
+        </motion.div>
 
         {/* Active Result Summary */}
         <div className="collection-status-bar">
@@ -183,7 +193,12 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
             ))}
           </div>
         ) : (
-          <div className="collection-empty-state">
+          <motion.div
+            className="collection-empty-state"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: LUXURY_EASE }}
+          >
             <p className="collection-empty-title">
               {wishlistOnly
                 ? 'قائمة المفضلة فارغة حالياً'
@@ -197,7 +212,7 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
             <button type="button" className="btn btn-secondary" onClick={resetAllFilters}>
               عرض جميع الإصدارات
             </button>
-          </div>
+          </motion.div>
         )}
       </div>
     </section>

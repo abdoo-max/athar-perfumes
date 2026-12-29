@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { Heart, Menu, ShoppingBag, X } from 'lucide-react';
 import { siteConfig, type NavItem } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
@@ -15,15 +16,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWishlistFilter }) => {
   const { cartCount, wishlistIds, showToast } = useStore();
   const location = useLocation();
   const navigate = useNavigate();
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const nextScrolled = latest > 60;
+    setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+  });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 36);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    setScrolled(window.scrollY > 60);
+  }, [location.pathname]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -79,7 +81,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWishlistFilter }) => {
   const secondaryLinks = siteConfig.navigation.slice(3);
 
   return (
-    <header className={`athar-nav ${scrolled ? 'is-scrolled' : ''} ${mobileMenuOpen ? 'is-menu-open' : ''}`}>
+    <header
+      className={`athar-nav ${scrolled ? 'is-scrolled' : ''} ${mobileMenuOpen ? 'is-menu-open' : ''}`}
+      data-scrolled={scrolled ? 'true' : 'false'}
+    >
       <div className="container athar-nav-inner">
         {/* Desktop Right Group (RTL Start) */}
         <nav className="athar-nav-group athar-nav-desktop-start" aria-label="التنقل الرئيسي">

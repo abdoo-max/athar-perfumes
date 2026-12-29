@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   Clock,
@@ -14,6 +15,8 @@ import { formatPriceQAR, siteConfig } from '../config/siteConfig';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import './ProductDetailPage.css';
+
+const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -81,15 +84,27 @@ export const ProductDetailPage: React.FC = () => {
         {/* Two-Column Editorial Product Stage */}
         <section className="detail-hero-grid" aria-labelledby="detail-product-title">
           {/* Multi-Photo Gallery */}
-          <div className="detail-gallery">
+          <motion.div
+            className="detail-gallery"
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: LUXURY_EASE }}
+          >
             <figure className="detail-main-figure">
-              <img
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                className="detail-main-img"
-                width={864}
-                height={1152}
-              />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activePhoto.src}
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  className="detail-main-img"
+                  width={864}
+                  height={1152}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                />
+              </AnimatePresence>
               <span className="detail-edition-badge">{product.editionNumber}</span>
               <figcaption className="detail-photo-caption">{activePhoto.caption}</figcaption>
             </figure>
@@ -115,7 +130,7 @@ export const ProductDetailPage: React.FC = () => {
                 </button>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Product Details & Specifications */}
           <div className="detail-info-col">
