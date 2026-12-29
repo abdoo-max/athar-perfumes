@@ -2,10 +2,10 @@
   position: relative;
   padding-block: clamp(6rem, 10vw, 9.5rem);
   background:
-    radial-gradient(ellipse 60% 45% at 14% 20%, rgba(200, 155, 110, 0.14), transparent 68%),
-    var(--color-pearl);
+    radial-gradient(ellipse 65% 48% at 14% 20%, rgba(200, 155, 110, 0.18), transparent 68%),
+    linear-gradient(180deg, var(--color-pearl) 0%, var(--color-ivory) 100%);
   color: var(--color-navy);
-  border-block-start: 1px solid rgba(10, 17, 26, 0.12);
+  border-block-start: 1px solid rgba(200, 155, 110, 0.42);
 }
 
 .athar-story-section .section-eyebrow {

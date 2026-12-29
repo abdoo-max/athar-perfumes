@@ -1,16 +1,16 @@
-/* Open Editorial Gallery Plate — Supports Both Dark (#0A111A) and Pearl Sand (#F2EFE9) Surfaces */
+/* Open Editorial Gallery Plate on Deep Emerald (#0F2A26) & Midnight Navy (#0A111A) */
 .product-card {
   display: flex;
   flex-direction: column;
   background: transparent;
-  border-block-start: 1px solid var(--hairline);
+  border-block-start: 1px solid rgba(200, 155, 110, 0.26);
   padding-block: 1.65rem 2.5rem;
   position: relative;
   transition: border-color var(--duration-base) var(--ease-luxury);
 }
 
 .product-card:hover {
-  border-block-start-color: var(--hairline-strong);
+  border-block-start-color: var(--color-bronze);
 }
 
 /* Open Editorial Top Meta Line */
@@ -24,8 +24,8 @@
 
 .product-edition-num {
   font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   color: var(--color-bronze);
 }
 
@@ -35,7 +35,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-muted);
+  color: rgba(232, 227, 218, 0.7);
   transition:
     color var(--duration-fast) ease,
     transform var(--duration-fast) var(--ease-luxury);
@@ -43,23 +43,23 @@
 
 .product-wishlist-btn:hover {
   transform: scale(1.1);
-  color: var(--color-bronze);
+  color: var(--color-bronze-light);
 }
 
 .product-wishlist-btn.is-active {
   color: var(--color-bronze);
 }
 
-/* Borderless Bottle Spotlight Stage */
+/* Borderless Bottle Spotlight Stage — Seamlessly Melted Into Deep Emerald / Midnight Navy */
 .product-card-media {
   position: relative;
   aspect-ratio: 3 / 3.65;
   margin-block-end: 1.45rem;
-  overflow: hidden;
+  overflow: visible;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #080f17;
+  background: transparent;
 }
 
 .product-ambient-glow {
@@ -68,12 +68,12 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(200, 155, 110, 0.14) 0%,
-    rgba(15, 42, 38, 0.24) 48%,
-    transparent 74%
+    rgba(200, 155, 110, 0.18) 0%,
+    rgba(10, 17, 26, 0.45) 52%,
+    transparent 76%
   );
   filter: blur(26px);
-  opacity: 0.7;
+  opacity: 0.78;
   transition: opacity var(--duration-slow) var(--ease-luxury), transform var(--duration-slow) var(--ease-luxury);
   pointer-events: none;
 }
@@ -90,14 +90,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-}
-
-/* Soft edge dissolve when rendered on dark surfaces (e.g. ProductDetailPage related items) */
-.product-detail-page .product-card-media {
-  background: transparent;
-}
-
-.product-detail-page .product-card-image-link {
+  /* Soft edge feathering so bottle studio backdrop dissolves seamlessly into Deep Emerald & Midnight Navy */
   -webkit-mask-image:
     linear-gradient(to bottom, transparent 0%, #000 10%, #000 80%, transparent 100%),
     linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
@@ -123,7 +116,7 @@
 }
 
 .product-card:hover .product-card-img {
-  filter: brightness(1.05);
+  filter: brightness(1.06);
 }
 
 /* Open Editorial Body */
@@ -144,7 +137,7 @@
 .product-name-en {
   display: block;
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.24em;
   color: var(--color-bronze);
   margin-block-end: 0.18rem;
@@ -152,14 +145,14 @@
 
 .product-name-ar {
   font-family: var(--font-display);
-  font-size: 1.85rem;
+  font-size: 1.88rem;
   font-weight: 700;
   line-height: 1.18;
   color: var(--color-pearl);
 }
 
 .product-name-ar a:hover {
-  color: var(--color-bronze);
+  color: var(--color-bronze-light);
 }
 
 .product-price-block {
@@ -171,7 +164,7 @@
 }
 
 .product-price-value {
-  font-size: 1.12rem;
+  font-size: 1.14rem;
   font-weight: 700;
   color: var(--color-bronze-light);
   line-height: 1.2;
@@ -186,15 +179,15 @@
   font-size: 0.9rem;
   font-weight: 300;
   color: var(--color-ivory);
-  opacity: 0.76;
-  line-height: 1.85;
+  opacity: 0.84;
+  line-height: 1.88;
   flex: 1;
 }
 
 .product-notes-line {
   font-size: 0.8rem;
   color: var(--color-bronze-light);
-  opacity: 0.9;
+  opacity: 0.92;
   letter-spacing: 0.02em;
 }
 
@@ -204,10 +197,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-block: 0.7rem;
-  border-block: 1px solid var(--hairline-ivory);
+  padding-block: 0.72rem;
+  border-block: 1px solid rgba(200, 155, 110, 0.2);
   font-size: 0.77rem;
-  color: var(--color-muted);
+  color: rgba(232, 227, 218, 0.78);
   flex-wrap: wrap;
 }
 
@@ -233,14 +226,14 @@
   display: block;
   width: 4px;
   height: 9px;
-  background: rgba(232, 227, 218, 0.16);
+  background: rgba(232, 227, 218, 0.18);
 }
 
 .projection-bars i.is-filled {
   background: var(--color-bronze);
 }
 
-/* Minimal Hairline Size Switcher */
+/* Minimal Bronze Hairline Size Switcher */
 .product-size-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -253,20 +246,21 @@
   justify-content: space-between;
   padding: 0.56rem 0.85rem;
   border-radius: var(--radius-sharp);
-  background: transparent;
-  border: 1px solid var(--hairline-ivory);
+  background: rgba(10, 17, 26, 0.34);
+  border: 1px solid rgba(200, 155, 110, 0.22);
   transition:
     border-color var(--duration-fast) ease,
     background-color var(--duration-fast) ease;
 }
 
 .size-pill-btn:hover {
-  border-color: var(--hairline-strong);
+  border-color: var(--color-bronze);
 }
 
 .size-pill-btn.is-selected {
-  background: rgba(15, 42, 38, 0.42);
+  background: rgba(10, 17, 26, 0.72);
   border-color: var(--color-bronze);
+  box-shadow: inset 0 0 0 1px rgba(200, 155, 110, 0.25);
 }
 
 .size-pill-ml {
@@ -280,7 +274,7 @@
   color: var(--color-bronze-light);
 }
 
-/* Architectural Actions */
+/* Architectural Polished Bronze Actions */
 .product-card-actions {
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
@@ -292,118 +286,6 @@
 .product-details-btn {
   padding: 0.8rem 0.95rem;
   font-size: 0.85rem;
-}
-
-/* ================================================================
-   PEARL SAND (#F2EFE9) LIGHT EDITORIAL CONTEXT OVERRIDES
-   ================================================================ */
-.athar-collection-section .product-card {
-  border-block-start-color: rgba(10, 17, 26, 0.14);
-}
-
-.athar-collection-section .product-card:hover {
-  border-block-start-color: var(--color-bronze-dark);
-}
-
-.athar-collection-section .product-edition-num,
-.athar-collection-section .product-name-en {
-  color: var(--color-bronze-dark);
-}
-
-.athar-collection-section .product-wishlist-btn {
-  color: #555f67;
-}
-
-.athar-collection-section .product-wishlist-btn.is-active,
-.athar-collection-section .product-wishlist-btn:hover {
-  color: var(--color-bronze-dark);
-}
-
-.athar-collection-section .product-name-ar {
-  color: var(--color-navy);
-}
-
-.athar-collection-section .product-name-ar a:hover {
-  color: var(--color-emerald);
-}
-
-.athar-collection-section .product-price-value {
-  color: var(--color-navy);
-}
-
-.athar-collection-section .product-price-size,
-.athar-collection-section .product-specs-grid {
-  color: #505a62;
-}
-
-.athar-collection-section .product-short-desc {
-  color: #364049;
-  opacity: 0.92;
-  font-weight: 400;
-}
-
-.athar-collection-section .product-notes-line {
-  color: var(--color-emerald);
-  font-weight: 500;
-}
-
-.athar-collection-section .product-specs-grid {
-  border-block-color: rgba(10, 17, 26, 0.12);
-}
-
-.athar-collection-section .projection-bars i {
-  background: rgba(10, 17, 26, 0.14);
-}
-
-.athar-collection-section .projection-bars i.is-filled {
-  background: var(--color-bronze-dark);
-}
-
-.athar-collection-section .size-pill-btn {
-  border-color: rgba(10, 17, 26, 0.16);
-}
-
-.athar-collection-section .size-pill-btn:hover {
-  border-color: var(--color-bronze-dark);
-}
-
-.athar-collection-section .size-pill-btn.is-selected {
-  background: rgba(15, 42, 38, 0.08);
-  border-color: var(--color-emerald);
-}
-
-.athar-collection-section .size-pill-ml {
-  color: var(--color-navy);
-}
-
-.athar-collection-section .size-pill-price {
-  color: var(--color-bronze-dark);
-  font-weight: 600;
-}
-
-.athar-collection-section .product-add-btn {
-  background: var(--color-navy);
-  color: var(--color-pearl);
-  border: 1px solid var(--color-navy);
-}
-
-.athar-collection-section .product-add-btn::before {
-  background: linear-gradient(120deg, var(--color-emerald) 0%, #153c36 100%);
-}
-
-.athar-collection-section .product-add-btn:hover {
-  color: var(--color-pearl);
-  border-color: var(--color-emerald);
-}
-
-.athar-collection-section .product-details-btn {
-  color: var(--color-navy);
-  border-color: rgba(10, 17, 26, 0.25);
-}
-
-.athar-collection-section .product-details-btn:hover {
-  border-color: var(--color-bronze-dark);
-  color: var(--color-bronze-dark);
 }
 
 @media (max-width: 420px) {

@@ -1,6 +1,6 @@
 .athar-footer {
-  background: #060b11;
-  border-block-start: 1px solid var(--hairline-strong);
+  background: linear-gradient(180deg, var(--color-navy) 0%, #070d14 100%);
+  border-block-start: 1px solid rgba(200, 155, 110, 0.34);
   padding-block: clamp(4.5rem, 7vw, 6.5rem) 2.25rem;
   color: var(--color-ivory);
 }
